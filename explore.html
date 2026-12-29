@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognify — Explore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  <header class="p-3">
+    <nav class="navbar navbar-expand-lg bg-1 fg-2 custom-nav">
+      <div class="container-fluid">
+        <!-- Brand on the left -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="explore.html">
+          <img src="cognify.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+          Cognify
+        </a>
+        <!-- Single UL on the right containing all 3 links -->
+        <ul class="navbar-nav ms-auto flex-row align-items-center gap-3">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="explore.html">Explore</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link login-pill" href="login.html">Log in</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero-section container text-center">
+    <span class="hero-badge">A smarter way to study</span>
+
+    <h1 class="hero-title mt-4">Learn smarter. Improve faster.</h1>
+
+    <p class="hero-subtitle mt-3 mx-auto">
+      Personalized learning that adapts to your strengths, weaknesses and progress.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="login.html" class="hero-btn-primary">Start learning →</a>
+      <a href="#subjects" class="hero-btn-secondary">Explore subjects</a>
+    </div>
+  </main>
+
+  <!-- Section 1: Dashboard Preview / Subjects -->
+  <section id="subjects" class="container py-5">
+    <h2 class="section-heading mb-4">Your learning journey</h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="progress-label">Weekly progress</span>
+      <span class="progress-percent">72%</span>
+    </div>
+
+    <div class="custom-progress mb-4">
+      <div class="custom-progress-fill" style="width: 72%;"></div>
+    </div>
+
+    <div class="two-col-grid mb-3">
+      <div class="subject-card">
+        <i class="bi bi-calculator card-icon"></i>
+        <h3 class="item-title mt-3">Mathematics</h3>
+        <p class="card-desc mb-0">Practice and improve</p>
+      </div>
+
+    <div class="subject-card">
+      <i class="bi bi-rocket-takeoff card-icon"></i>
+      <h3 class="card-title mt-3">Science</h3>
+      <p class="card-desc mb-0">Explore and understand</p>
+    </div>
+    </div>
+
+    <p class="preview-note mb-0">Illustrative dashboard preview — not real student data.</p>
+  </section>
+
+  <div class="container"><hr class="section-divider"></div>
+
+<!-- Section 2: Why Use This Platform -->
+  <section class="container page-section">
+    <h2 class="section-heading mb-4">Why use this platform?</h2>
+
+    <div class="two-col-grid">
+      <div class="feature-card">
+        <i class="bi bi-cpu feature-icon"></i>
+        <h3 class="card-title mt-3">AI-powered learning</h3>
+        <p class="card-desc mb-0">Explanations adapted to your needs.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="bi bi-graph-up-arrow feature-icon"></i>
+        <h3 class="card-title mt-3">Track progress</h3>
+        <p class="card-desc mb-0">See where you're improving.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="bi bi-bullseye feature-icon"></i>
+        <h3 class="card-title mt-3">Personalized practice</h3>
+        <p class="card-desc mb-0">Focus on topics you find difficult.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="bi bi-trophy feature-icon"></i>
+        <h3 class="card-title mt-3">Earn rewards</h3>
+        <p class="card-desc mb-0">Gain XP and unlock achievements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Bottom CTA -->
+  <section class="container text-center cta-section">
+    <h2 class="section-heading mb-2">Ready to improve?</h2>
+    <p class="card-desc mb-4">Start your learning journey today.</p>
+    <a href="login.html" class="hero-btn-primary">Get started →</a>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="explore.html">
+            <img src="cognify.png" alt="Logo" width="26" height="22">
+            <span>Cognify</span>
+          </a>
+          <p class="footer-tagline mb-0">Personalized learning that adapts to you.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="explore.html">Explore</a>
+          <a href="about.html">About</a>
+          <a href="login.html">Log in</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy mb-0">© 2026 Cognify. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

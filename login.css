@@ -1,0 +1,370 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #000000;
+}
+
+.bg-1 {
+  background-color: #070709;
+}
+
+.fg-2 {
+  color: #e6e4ec;
+}
+
+/* Navbar */
+.custom-nav {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 12px 16px;
+}
+
+.custom-nav .nav-link {
+  color: #b5b3bd;
+  transition: none;
+}
+
+.custom-nav .nav-link:hover,
+.custom-nav .nav-link:focus,
+.custom-nav .nav-link.active {
+  color: #ffffff;
+}
+
+.custom-nav .navbar-brand {
+  color: #f3f1f8;
+  font-weight: 600;
+}
+
+.custom-nav .navbar-brand:hover,
+.custom-nav .navbar-brand:focus {
+  color: #ffffff;
+}
+
+.custom-nav .navbar-brand img {
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.45));
+}
+
+.custom-nav .login-pill {
+  background-color: #160d29;
+  color: #b895ff !important;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 18px !important;
+  transition: none;
+}
+
+.custom-nav .login-pill:hover,
+.custom-nav .login-pill.active {
+  background-color: #1f1238;
+  color: #d0b8ff !important;
+}
+
+/* Auth Layout & Card */
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #141418;
+  border: 1px solid rgba(181, 140, 255, 0.2);
+  border-radius: 22px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.auth-logo-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background-color: #160d29;
+  border: 1px solid rgba(184, 149, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-logo-wrap img {
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));
+}
+
+.auth-title {
+  color: #ffffff;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: #b5b3bd;
+  font-size: 0.95rem;
+}
+
+/* Mode Tabs */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.auth-tab {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  color: #b5b3bd;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.auth-tab:hover {
+  color: #ffffff;
+}
+
+.auth-tab.active {
+  background-color: #160d29;
+  color: #b895ff;
+}
+
+/* Alerts */
+.auth-alert {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+
+.alert-error {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.alert-success {
+  background-color: rgba(184, 149, 255, 0.14);
+  border: 1px solid rgba(184, 149, 255, 0.35);
+  color: #d8c4ff;
+}
+
+/* Form Inputs */
+.auth-label {
+  color: #e6e4ec;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.auth-input {
+  background-color: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+}
+
+.auth-input::placeholder {
+  color: #6f6c7a;
+}
+
+.auth-input:focus {
+  background-color: #0b0b0e;
+  color: #ffffff;
+  border-color: #b895ff;
+  box-shadow: 0 0 0 3px rgba(184, 149, 255, 0.16);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #8c8996;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #b895ff;
+}
+
+.auth-link {
+  color: #b895ff;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: #d0b8ff;
+  text-decoration: underline;
+}
+
+.auth-checkbox {
+  background-color: #0b0b0e;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.auth-checkbox:checked {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+}
+
+.auth-checkbox:focus {
+  box-shadow: 0 0 0 3px rgba(184, 149, 255, 0.18);
+}
+
+.auth-check-label {
+  color: #b5b3bd;
+  font-size: 0.88rem;
+}
+
+/* Buttons */
+.auth-submit-btn {
+  background-color: #160d29;
+  color: #b895ff;
+  border: 1px solid rgba(184, 149, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+  background-color: #21133d;
+  color: #dcc9ff;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #7a7785;
+  font-size: 0.82rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-divider span {
+  padding: 0 12px;
+}
+
+.auth-google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #0b0b0e;
+  color: #e6e4ec;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auth-google-btn:hover {
+  background-color: #191920;
+  border-color: rgba(184, 149, 255, 0.28);
+  color: #ffffff;
+}
+
+/* Footer */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  background-color: #050507;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 44px;
+  padding-bottom: 36px;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3f1f8;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: #ffffff;
+}
+
+.footer-brand img {
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.45));
+}
+
+.footer-tagline {
+  color: #b5b3bd;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #b5b3bd;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: #b895ff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: 32px;
+  padding-top: 20px;
+}
+
+.footer-copy {
+  color: #8c8996;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognify — Log in</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  <header class="p-3">
+    <nav class="navbar navbar-expand-lg bg-1 fg-2 custom-nav">
+      <div class="container-fluid">
+        <!-- Brand on the left -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="explore.html">
+          <img src="cognify.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+          Cognify
+        </a>
+        <!-- Single UL on the right containing all 3 links -->
+        <ul class="navbar-nav ms-auto flex-row align-items-center gap-3">
+          <li class="nav-item">
+            <a class="nav-link" href="explore.html">Explore</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link login-pill active" aria-current="page" href="login.html">Log in</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-wrapper container">
+    <div class="auth-card">
+      <!-- Brand Header inside Card -->
+      <div class="text-center mb-4">
+        <div class="auth-logo-wrap mx-auto mb-3">
+          <img src="cognify.png" alt="Cognify Logo" width="34" height="28">
+        </div>
+        <h1 id="auth-heading" class="auth-title">Welcome back</h1>
+        <p id="auth-subtext" class="auth-subtitle mb-0">Log in to continue your learning journey.</p>
+      </div>
+
+      <!-- Mode Switcher (Log in vs Sign up) -->
+      <div class="auth-tabs mb-4" role="tablist">
+        <button type="button" id="tab-login" class="auth-tab active" aria-selected="true">Log in</button>
+        <button type="button" id="tab-signup" class="auth-tab" aria-selected="false">Sign up</button>
+      </div>
+
+      <!-- Status Message Box -->
+      <div id="auth-alert" class="auth-alert d-none mb-3" role="alert"></div>
+
+      <!-- Form -->
+      <form id="auth-form" novalidate>
+        <!-- Full Name (Hidden in Log in mode, shown in Sign up mode) -->
+        <div id="name-group" class="mb-3 d-none">
+          <label for="full-name" class="form-label auth-label">Full name</label>
+          <input type="text" id="full-name" class="form-control auth-input" placeholder="e.g. Aditya Aurora" autocomplete="name">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label auth-label">Email address</label>
+          <input type="email" id="email" class="form-control auth-input" placeholder="you@example.com" required autocomplete="email">
+        </div>
+
+        <!-- Password with Show/Hide Toggle -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label for="password" class="form-label auth-label mb-0">Password</label>
+            <a href="#" id="forgot-link" class="auth-link small">Forgot password?</a>
+          </div>
+          <div class="password-field">
+            <input type="password" id="password" class="form-control auth-input pe-5" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me (Only in Log in mode) -->
+        <div id="remember-group" class="form-check mb-4">
+          <input class="form-check-input auth-checkbox" type="checkbox" id="remember-me">
+          <label class="form-check-label auth-check-label" for="remember-me">
+            Keep me logged in
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn" class="auth-submit-btn w-100">
+          Log in →
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="auth-divider my-4">
+        <span>or continue with</span>
+      </div>
+
+      <!-- Google Sign-In -->
+      <button type="button" id="google-btn" class="auth-google-btn w-100">
+        <i class="bi bi-google"></i>
+        <span>Continue with Google</span>
+      </button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="explore.html">
+            <img src="cognify.png" alt="Logo" width="26" height="22">
+            <span>Cognify</span>
+          </a>
+          <p class="footer-tagline mb-0">Personalized learning that adapts to you.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="explore.html">Explore</a>
+          <a href="about.html">About</a>
+          <a href="login.html">Log in</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy mb-0">© 2026 Cognify. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 1. UI Controls (Runs immediately even if offline or Firebase is still loading) -->
+  <script>
+    window.isSignup = false;
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const nameGroup = document.getElementById('name-group');
+    const rememberGroup = document.getElementById('remember-group');
+    const forgotLink = document.getElementById('forgot-link');
+    const authHeading = document.getElementById('auth-heading');
+    const authSubtext = document.getElementById('auth-subtext');
+    const submitBtn = document.getElementById('submit-btn');
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('toggle-password');
+    const authAlert = document.getElementById('auth-alert');
+
+    window.showAlert = function (message, isError = true) {
+      authAlert.textContent = message;
+      authAlert.classList.remove('d-none', 'alert-error', 'alert-success');
+      authAlert.classList.add(isError ? 'alert-error' : 'alert-success');
+    };
+
+    function setMode(signupMode) {
+      window.isSignup = signupMode;
+      authAlert.classList.add('d-none');
+
+      if (signupMode) {
+        tabSignup.classList.add('active');
+        tabSignup.setAttribute('aria-selected', 'true');
+        tabLogin.classList.remove('active');
+        tabLogin.setAttribute('aria-selected', 'false');
+
+        nameGroup.classList.remove('d-none');
+        rememberGroup.classList.add('d-none');
+        forgotLink.classList.add('d-none');
+
+        authHeading.textContent = 'Create your account';
+        authSubtext.textContent = 'Start tracking progress and practicing smarter.';
+        submitBtn.innerHTML = 'Create account →';
+        passwordInput.setAttribute('autocomplete', 'new-password');
+      } else {
+        tabLogin.classList.add('active');
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabSignup.classList.remove('active');
+        tabSignup.setAttribute('aria-selected', 'false');
+
+        nameGroup.classList.add('d-none');
+        rememberGroup.classList.remove('d-none');
+        forgotLink.classList.remove('d-none');
+
+        authHeading.textContent = 'Welcome back';
+        authSubtext.textContent = 'Log in to continue your learning journey.';
+        submitBtn.innerHTML = 'Log in →';
+        passwordInput.setAttribute('autocomplete', 'current-password');
+      }
+    }
+
+    tabLogin.addEventListener('click', () => setMode(false));
+    tabSignup.addEventListener('click', () => setMode(true));
+
+    togglePassword.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePassword.innerHTML = isHidden ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      togglePassword.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+  </script>
+
+  <!-- 2. Firebase Authentication -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      GoogleAuthProvider,
+      signInWithPopup,
+      sendPasswordResetEmail,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB8Ua8HVyElvwvlYXEJ6SZFMcYDxjx0BE0",
+      authDomain: "cognify-c303b.firebaseapp.com",
+      projectId: "cognify-c303b",
+      storageBucket: "cognify-c303b.firebasestorage.app",
+      messagingSenderId: "1057517653619",
+      appId: "1:1057517653619:web:3de2f2f23d76b33b2c2406",
+      measurementId: "G-ZRYZ6T2MP5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const authForm = document.getElementById('auth-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const googleBtn = document.getElementById('google-btn');
+    const forgotLink = document.getElementById('forgot-link');
+    const passwordInput = document.getElementById('password');
+    const authAlert = document.getElementById('auth-alert');
+
+    function setLoading(button, isLoading, defaultHtml) {
+      button.disabled = isLoading;
+      button.style.opacity = isLoading ? '0.65' : '1';
+      if (isLoading) {
+        button.textContent = 'Please wait...';
+      } else {
+        button.innerHTML = defaultHtml;
+      }
+    }
+
+    function friendlyError(code) {
+      const map = {
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/user-not-found': 'No account found with that email.',
+        'auth/wrong-password': 'Incorrect password. Try again.',
+        'auth/invalid-credential': 'Incorrect email or password.',
+        'auth/email-already-in-use': 'An account with this email already exists. Try logging in.',
+        'auth/weak-password': 'Password should be at least 6 characters.',
+        'auth/popup-closed-by-user': 'Google sign-in popup was closed before finishing.',
+        'auth/operation-not-allowed': 'Enable Email/Password or Google in Firebase Console first.',
+        'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.'
+      };
+      return map[code] || `Error (${code}). Please try again.`;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.href = 'dashboard.html';
+      }
+    });
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authAlert.classList.add('d-none');
+
+      const email = document.getElementById('email').value.trim();
+      const password = passwordInput.value;
+      const fullName = document.getElementById('full-name').value.trim();
+      const rememberMe = document.getElementById('remember-me').checked;
+
+      if (window.isSignup && !fullName) {
+        window.showAlert('Please enter your full name.');
+        return;
+      }
+
+      const defaultLabel = window.isSignup ? 'Create account →' : 'Log in →';
+      setLoading(submitBtn, true, defaultLabel);
+
+      try {
+        if (window.isSignup) {
+          const userCred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(userCred.user, { displayName: fullName });
+          window.location.href = 'dashboard.html';
+        } else {
+          await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+          await signInWithEmailAndPassword(auth, email, password);
+          window.location.href = 'dashboard.html';
+        }
+      } catch (err) {
+        window.showAlert(friendlyError(err.code));
+        setLoading(submitBtn, false, defaultLabel);
+      }
+    });
+
+    googleBtn.addEventListener('click', async () => {
+      authAlert.classList.add('d-none');
+      const defaultGoogleHtml = '<i class="bi bi-google"></i><span>Continue with Google</span>';
+      setLoading(googleBtn, true, defaultGoogleHtml);
+
+      try {
+        await signInWithPopup(auth, googleProvider);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        window.showAlert(friendlyError(err.code));
+        setLoading(googleBtn, false, defaultGoogleHtml);
+      }
+    });
+
+    forgotLink.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (!email) {
+        window.showAlert('Type your email address above first, then click "Forgot password?".');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        window.showAlert('Password reset email sent! Check your inbox.', false);
+      } catch (err) {
+        window.showAlert(friendlyError(err.code));
+      }
+    });
+  </script>
+</body>
+</html>
